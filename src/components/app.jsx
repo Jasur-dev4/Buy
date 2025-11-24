@@ -13,6 +13,7 @@ class App extends React.Component {
 		this.state = {
 			data: arr,
 			search: '',
+			filter: 'all',
 		};
 	}
 
@@ -59,10 +60,25 @@ class App extends React.Component {
 		this.setState({ search });
 	};
 
-	render() {
-		const { data, search } = this.state;
+	filterData = (arr, filter) => {
+		switch (filter) {
+			case 'completed':
+				return arr.filter(item => item.active);
+			case 'big-size':
+				return arr.filter(item => item.size > 10);
+			default:
+				return arr;
+		}
+	};
 
-		const allData = this.searchData(data, search);
+	onFilterSelect = filter => {
+		this.setState({ filter });
+	};
+
+	render() {
+		const { data, search, filter } = this.state;
+
+		const allData = this.filterData(this.searchData(data, search), filter);
 
 		return (
 			<div className='app'>
@@ -80,7 +96,7 @@ class App extends React.Component {
 							onToggleActive={this.onToggleActive}
 						/>
 
-						<Filter />
+						<Filter filter={filter} onFilterSelect={this.onFilterSelect} />
 					</div>
 					<img src='/earth.svg' alt='' />
 				</div>

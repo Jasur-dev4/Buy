@@ -1,10 +1,22 @@
-const Filter = () => {
+const Filter = ({ filter, onFilterSelect }) => {
+	const btns = [
+		{ id: 'all', label: 'All products' },
+		{ id: 'completed', label: 'completed' },
+		{ id: 'big-size', label: 'Big Size' },
+	];
+
 	return (
 		<div className='filter'>
 			<div className='btns'>
-				<button className='active'>All products</button>
-				<button>Completed</button>
-				<button>Big Size</button>
+				{btns.map(btn => (
+					<button
+						key={btn.id}
+						className={`${filter === btn.id && 'active '}`}
+						onClick={() => onFilterSelect(btn.id)}
+					>
+						{btn.label}
+					</button>
+				))}
 			</div>
 		</div>
 	);
